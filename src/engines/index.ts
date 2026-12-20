@@ -1,12 +1,12 @@
 import { Kind, Opts, Result, Signal, ext } from './types'
 
 export const TARGETS: Record<Kind, string[]> = {
-  image: ['png', 'jpg', 'webp', 'avif'], data: ['csv', 'tsv', 'json'], text: ['html', 'md', 'txt'], pdf: ['pdf'],
+  image: ['png', 'jpg', 'webp', 'avif', 'pdf'], data: ['csv', 'tsv', 'json', 'jsonl', 'md'], text: ['html', 'md', 'txt'], pdf: ['pdf'],
 }
 export const kindOf = (f: File): Kind | null => {
   const e = ext(f.name)
-  if (/^(png|jpe?g|webp|avif)$/.test(e)) return 'image'
-  if (/^(csv|tsv|json)$/.test(e)) return 'data'
+  if (/^(png|jpe?g|webp|avif|gif|bmp|svg)$/.test(e)) return 'image'
+  if (/^(csv|tsv|json|jsonl|ndjson)$/.test(e)) return 'data'
   if (/^(md|markdown|html?|txt)$/.test(e)) return 'text'
   if (e === 'pdf') return 'pdf'
   return null

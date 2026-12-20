@@ -5,7 +5,8 @@ export interface Opts {
   maxSide: number            // 0 = без ресайза
   rotate: 0 | 90 | 180 | 270
   crop: { l: number; t: number; r: number; b: number } // отступы в %
-  dropEmpty: boolean         // data: убрать пустые строки/колонки
+  dropEmpty: boolean
+  safeCsv: boolean           // экранировать =,+,-,@ в CSV
   cleanText: boolean         // text: нормализовать переносы/BOM/пробелы
   pdfRotate: 0 | 90 | 180 | 270
   pdfDelete: string          // "2,4-6"

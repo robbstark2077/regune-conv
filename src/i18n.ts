@@ -1,0 +1,51 @@
+export type Lang = 'uk' | 'ru' | 'en'
+export const LANGS: Lang[] = ['uk', 'ru', 'en']
+const D: Record<string, [string, string, string]> = {
+  sub: ['Конвертер і редактор файлів. Усе працює у вашому браузері.', 'Конвертер и редактор файлов. Всё работает в вашем браузере.', 'File converter and editor. Everything runs in your browser.'],
+  theme: ['Тема', 'Тема', 'Theme'], auto: ['Авто', 'Авто', 'Auto'], light: ['Світла', 'Светлая', 'Light'], dark: ['Темна', 'Тёмная', 'Dark'], lang: ['Мова', 'Язык', 'Language'],
+  drop1: ['Перетягніть файли сюди', 'Перетащите файлы сюда', 'Drop files here'],
+  drop2: ['або натисніть, щоб вибрати (або вставте через Ctrl+V)', 'или нажмите, чтобы выбрать (или вставьте через Ctrl+V)', 'or click to choose (or paste with Ctrl+V)'],
+  hint: ['PNG, JPG, WebP, AVIF, GIF, BMP, SVG · CSV, TSV, JSON, JSONL · MD, HTML, TXT · PDF. До {n} файлів, {s} кожен.', 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG · CSV, TSV, JSON, JSONL · MD, HTML, TXT · PDF. До {n} файлов, {s} каждый.', 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG · CSV, TSV, JSON, JSONL · MD, HTML, TXT · PDF. Up to {n} files, {s} each.'],
+  k_image: ['Зображення', 'Изображения', 'Images'], k_data: ['Таблиці й дані', 'Таблицы и данные', 'Tables & data'], k_text: ['Текст і розмітка', 'Текст и разметка', 'Text & markup'], k_pdf: ['PDF', 'PDF', 'PDF'],
+  fmt: ['У формат', 'В формат', 'Convert to'],
+  more: ['Додаткові налаштування', 'Дополнительные настройки', 'Advanced settings'], less: ['Сховати налаштування', 'Скрыть настройки', 'Hide settings'], reset: ['Скинути налаштування', 'Сбросить настройки', 'Reset settings'],
+  q: ['Якість {v}', 'Качество {v}', 'Quality {v}'], side: ['Макс. сторона, px (0 — без змін)', 'Макс. сторона, px (0 — без изменений)', 'Max side, px (0 = keep)'],
+  rot: ['Поворот', 'Поворот', 'Rotate'], crop: ['Обрізання, %', 'Обрезка, %', 'Crop, %'],
+  l: ['зліва', 'слева', 'left'], tp: ['зверху', 'сверху', 'top'], r: ['справа', 'справа', 'right'], bt: ['знизу', 'снизу', 'bottom'],
+  empty: ['Прибрати порожні рядки та колонки', 'Убрать пустые строки и колонки', 'Remove empty rows and columns'],
+  safe: ["Захист CSV від формул (додає ' перед =, +, -, @)", "Защита CSV от формул (добавляет ' перед =, +, -, @)", "Protect CSV from formula injection (adds ' before =, +, -, @)"],
+  clean: ['Нормалізувати переноси, BOM і пробіли', 'Нормализовать переносы, BOM и пробелы', 'Normalize line breaks, BOM and spaces'],
+  prot: ['Повернути всі сторінки', 'Повернуть все страницы', 'Rotate all pages'], pdel: ['Видалити сторінки (напр. 2,4-6)', 'Удалить страницы (напр. 2,4-6)', 'Delete pages (e.g. 2,4-6)'],
+  go: ['Конвертувати', 'Конвертировать', 'Convert'], merge: ['Склеїти PDF', 'Склеить PDF', 'Merge PDFs'],
+  zip: ['Завантажити все в ZIP ({n})', 'Скачать всё в ZIP ({n})', 'Download all as ZIP ({n})'],
+  clear: ['Очистити', 'Очистить', 'Clear'], cancel: ['Скасувати', 'Отмена', 'Cancel'], cmp: ['До / після', 'До / после', 'Before / after'],
+  dl: ['Завантажити', 'Скачать', 'Download'], rm: ['Прибрати {f}', 'Убрать {f}', 'Remove {f}'],
+  idle: ['Готовий', 'Готов', 'Ready'], queued: ['У черзі', 'В очереди', 'Queued'], running: ['Триває…', 'Идёт…', 'Working…'], done: ['Готово', 'Готово', 'Done'], error: ['Помилка', 'Ошибка', 'Error'],
+  before: ['До', 'До', 'Before'], after: ['Після', 'После', 'After'], delta: ['{d} до розміру', '{d} к размеру', '{d} size'], nopdf: ['Попередній перегляд PDF не будується — розмір і кількість сторінок вказано вище.', 'Предпросмотр PDF не строится — размер и число страниц указаны выше.', 'PDF preview is not rendered — size and page count are shown above.'],
+  e_unsup: ['{f}: формат не підтримується', '{f}: формат не поддерживается', '{f}: unsupported format'], e_big: ['{f}: більше {s}', '{f}: больше {s}', '{f}: larger than {s}'],
+  e_many: ['{f}: досягнуто ліміт {n} файлів', '{f}: достигнут лимит {n} файлов', '{f}: limit of {n} files reached'], e_total: ['{f}: перевищено загальний ліміт {s}', '{f}: превышен общий лимит {s}', '{f}: total limit {s} exceeded'],
+  noavif: ['Цей браузер не зберігає AVIF — пункт приховано.', 'Этот браузер не сохраняет AVIF — пункт скрыт.', 'This browser cannot save AVIF — the option is hidden.'],
+  mobile: ['Мобільний режим: ліміти нижчі, файли обробляються по одному.', 'Мобильный режим: лимиты ниже, файлы обрабатываются по одному.', 'Mobile mode: lower limits, files are processed one at a time.'],
+  ab_h: ['Обмеження та стек', 'Ограничения и стек', 'Limits and stack'],
+  ab1: ['Файли не завантажуються на сервер: обробка йде у вашій вкладці. На сайті немає аналітики, трекерів і реклами.', 'Файлы не загружаются на сервер: обработка идёт в вашей вкладке. На сайте нет аналитики, трекеров и рекламы.', 'Files are never uploaded: processing happens in your tab. No analytics, trackers or ads.'],
+  ab2: ['Ліміти захищають пам’ять вкладки: до {n} файлів, {s} на файл, {t} загалом, зображення до {p} МП.', 'Лимиты защищают память вкладки: до {n} файлов, {s} на файл, {t} суммарно, изображения до {p} МП.', 'Limits protect tab memory: up to {n} files, {s} per file, {t} in total, images up to {p} MP.'],
+  ab3: ['DOCX і відео не підтримуються: їм потрібні важкі рушії (LibreOffice, ffmpeg.wasm) — десятки МБ і гігабайти RAM, це ненадійно на телефонах і безкоштовному статичному хостингу.', 'DOCX и видео не поддерживаются: им нужны тяжёлые движки (LibreOffice, ffmpeg.wasm) — десятки МБ и гигабайты RAM, это ненадёжно на телефонах и бесплатном статическом хостинге.', 'DOCX and video are not supported: they need heavy engines (LibreOffice, ffmpeg.wasm) — tens of MB and gigabytes of RAM, unreliable on phones and free static hosting.'],
+  ab4: ['AVIF залежить від браузера. PDF: склейка, поворот, видалення сторінок, зображення → PDF; зашифровані файли не відкриваються.', 'AVIF зависит от браузера. PDF: склейка, поворот, удаление страниц, изображения → PDF; зашифрованные файлы не открываются.', 'AVIF depends on the browser. PDF: merge, rotate, delete pages, images → PDF; encrypted files cannot be opened.'],
+  ab5: ['Стек: Vite, React, TypeScript, Canvas API, PapaParse, marked, Turndown, DOMPurify, pdf-lib, fflate. Бібліотеки вантажаться на вимогу.', 'Стек: Vite, React, TypeScript, Canvas API, PapaParse, marked, Turndown, DOMPurify, pdf-lib, fflate. Библиотеки грузятся по требованию.', 'Stack: Vite, React, TypeScript, Canvas API, PapaParse, marked, Turndown, DOMPurify, pdf-lib, fflate. Libraries load on demand.'],
+  src: ['Вихідний код', 'Исходный код', 'Source code'],
+  abort: ['Скасовано', 'Отменено', 'Cancelled'], unk: ['Невідома помилка', 'Неизвестная ошибка', 'Unknown error'],
+  oom: ['Не вистачило пам’яті вкладки. Закрийте інші вкладки, зменште розмір/роздільність або обробляйте файли по одному.', 'Не хватило памяти вкладки. Закройте другие вкладки, уменьшите размер/разрешение или обработайте файлы по одному.', 'Not enough tab memory. Close other tabs, reduce size/resolution, or process files one by one.'],
+  px: ['Завелике зображення: {m} МП (ліміт {l} МП на цьому пристрої).', 'Слишком большое изображение: {m} МП (лимит {l} МП на этом устройстве).', 'Image too large: {m} MP (limit {l} MP on this device).'],
+  nofmt: ['Цей браузер не вміє зберігати в {f}. Виберіть WebP, JPG або PNG.', 'Этот браузер не умеет сохранять в {f}. Выберите WebP, JPG или PNG.', 'This browser cannot save to {f}. Choose WebP, JPG or PNG.'],
+  jarr: ['JSON має бути масивом об’єктів або масивом масивів.', 'JSON должен быть массивом объектов или массивом массивов.', 'JSON must be an array of objects or an array of arrays.'],
+  range: ['Невірний діапазон сторінок: «{p}»', 'Неверный диапазон страниц: «{p}»', 'Invalid page range: “{p}”'], delall: ['Не можна видалити всі сторінки.', 'Нельзя удалить все страницы.', 'You cannot delete all pages.'],
+  zipbig: ['Архів вийде {a} — більше ліміту {b}. Завантажуйте файли по одному або частинами.', 'Архив получится {a} — больше лимита {b}. Скачивайте файлы по одному или частями.', 'The archive would be {a}, above the {b} limit. Download files one by one or in parts.'],
+  rows: ['{r} рядків × {c} колонок', '{r} строк × {c} колонок', '{r} rows × {c} columns'], lines: ['{n} рядків', '{n} строк', '{n} lines'],
+  pages: ['{n} стор.', '{n} стр.', '{n} pages'], files: ['{f} файлів, {p} стор.', '{f} файлов, {p} стр.', '{f} files, {p} pages'],
+  b: ['Б', 'Б', 'B'], kb: ['КБ', 'КБ', 'KB'], mb: ['МБ', 'МБ', 'MB'],
+}
+let cur = 0
+export const getLang = (): Lang => LANGS[cur]
+export const setLang = (l: Lang) => { cur = LANGS.indexOf(l) }
+export const t = (k: string, v: Record<string, string | number> = {}) =>
+  (D[k]?.[cur] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''))
