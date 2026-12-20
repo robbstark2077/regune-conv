@@ -1,0 +1,36 @@
+import { Opts, Result, Signal, baseName, checkAbort } from './types'
+
+const parseRange = (spec: string, max: number) => {
+  const set = new Set<number>()
+  for (const part of spec.split(',').map(p => p.trim()).filter(Boolean)) {
+    const [a, b = a] = part.split('-').map(Number)
+    if (!Number.isInteger(a) || !Number.isInteger(b)) throw new Error(`Неверный диапазон страниц: «${part}»`)
+    for (let i = Math.min(a, b); i <= Math.max(a, b); i++) if (i >= 1 && i <= max) set.add(i - 1)
+  }
+  return set
+}
+export async function editPdf(file: File, o: Opts, s: Signal): Promise<Result> {
+  const { PDFDocument, degrees } = await import('pdf-lib')
+  const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: false })
+  const n = doc.getPageCount()
+  checkAbort(s)
+  const del = [...parseRange(o.pdfDelete, n)].sort((a, b) => b - a)
+  if (del.length >= n) throw new Error('Нельзя удалить все страницы.')
+  del.forEach(i => doc.removePage(i))
+  if (o.pdfRotate) doc.getPages().forEach(p => p.setRotation(degrees((p.getRotation().angle + o.pdfRotate) % 360)))
+  const bytes = await doc.save()
+  return { blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), name: `${baseName(file.name)}-edited.pdf`,
+    beforeMeta: `${n} стр.`, afterMeta: `${doc.getPageCount()} стр.` }
+}
+export async function mergePdfs(files: File[], s: Signal): Promise<Result> {
+  const { PDFDocument } = await import('pdf-lib')
+  const out = await PDFDocument.create()
+  let total = 0
+  for (const f of files) {
+    const src = await PDFDocument.load(await f.arrayBuffer())
+    ;(await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p))
+    total += src.getPageCount(); checkAbort(s)
+  }
+  return { blob: new Blob([(await out.save()) as BlobPart], { type: 'application/pdf' }), name: 'merged.pdf',
+    beforeMeta: `${files.length} файлов, ${total} стр.`, afterMeta: `${out.getPageCount()} стр.` }
+}
