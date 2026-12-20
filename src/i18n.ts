@@ -42,6 +42,15 @@ const D: Record<string, [string, string, string]> = {
   zipbig: ['Архів вийде {a} — більше ліміту {b}. Завантажуйте файли по одному або частинами.', 'Архив получится {a} — больше лимита {b}. Скачивайте файлы по одному или частями.', 'The archive would be {a}, above the {b} limit. Download files one by one or in parts.'],
   rows: ['{r} рядків × {c} колонок', '{r} строк × {c} колонок', '{r} rows × {c} columns'], lines: ['{n} рядків', '{n} строк', '{n} lines'],
   pages: ['{n} стор.', '{n} стр.', '{n} pages'], files: ['{f} файлів, {p} стор.', '{f} файлов, {p} стр.', '{f} files, {p} pages'],
+  tab_conv: ['Конвертер', 'Конвертер', 'Converter'], tab_meta: ['Метадані', 'Метаданные', 'Metadata'], mh: ['Метадані', 'Метаданные', 'Metadata'],
+  m_strip: ['Видалити всі метадані', 'Удалить все метаданные', 'Remove all metadata'], m_keep: ['Зберегти (EXIF: камера, дата, об’єктив)', 'Сохранить (EXIF: камера, дата, объектив)', 'Keep (EXIF: camera, date, lens)'],
+  m_gps: ['Зберегти геолокацію (GPS)', 'Сохранить геолокацию (GPS)', 'Keep location (GPS)'], m_icc: ['Зберегти колірний профіль (ICC)', 'Сохранить цветовой профиль (ICC)', 'Keep colour profile (ICC)'],
+  m_hint: ['Збереження працює для JPG→JPG (EXIF; без XMP/IPTC і мініатюри) та PDF. В інших форматах метадані завжди видаляються.', 'Сохранение работает для JPG→JPG (EXIF; без XMP/IPTC и миниатюры) и PDF. В остальных форматах метаданные всегда удаляются.', 'Keeping works for JPG→JPG (EXIF; no XMP/IPTC or thumbnail) and PDF. In other formats metadata is always removed.'],
+  mt_hint: ['JPG, PNG, WebP, PDF. Очищення без перекодування — піксели й якість не змінюються.', 'JPG, PNG, WebP, PDF. Очистка без перекодирования — пиксели и качество не меняются.', 'JPG, PNG, WebP, PDF. Lossless cleaning — pixels and quality stay untouched.'],
+  m_show: ['Показати метадані', 'Показать метаданные', 'Show metadata'], m_hide: ['Сховати', 'Скрыть', 'Hide'], m_clean: ['Очистити', 'Очистить', 'Clean'], m_all: ['Очистити все', 'Очистить всё', 'Clean all'],
+  m_none: ['Метаданих не знайдено', 'Метаданных не найдено', 'No metadata found'], m_warn: ['може розкрити особисті дані', 'может раскрыть личные данные', 'may reveal personal data'],
+  m_unsup: ['Для цього формату очищення без перекодування недоступне. Сконвертуйте файл у вкладці «Конвертер» — перекодування видаляє метадані.', 'Для этого формата очистка без перекодирования недоступна. Сконвертируйте файл во вкладке «Конвертер» — перекодирование удаляет метаданные.', 'Lossless cleaning is unavailable for this format. Convert the file in the Converter tab — re-encoding removes metadata.'],
+  m_done: ['Очищено: {a} → {b}', 'Очищено: {a} → {b}', 'Cleaned: {a} → {b}'],
   b: ['Б', 'Б', 'B'], kb: ['КБ', 'КБ', 'KB'], mb: ['МБ', 'МБ', 'MB'],
 }
 let cur = 0

@@ -6,11 +6,12 @@ import type { Kind, Opts, Result } from './engines/types'
 import { avifSupported } from './engines/image'
 import { makeZip, download } from './zip'
 import { Compare } from './Compare'
+import { MetaTab } from './MetaTab'
 import { t, setLang, LANGS, Lang } from './i18n'
 
 type Job = { id: string; file: File; kind: Kind; status: 'idle' | 'queued' | 'running' | 'done' | 'error'; res?: Result; error?: string }
 const DEF: Opts = { target: { image: 'webp', data: 'json', text: 'html', pdf: 'pdf' }, quality: 82, maxSide: 0, rotate: 0,
-  crop: { l: 0, t: 0, r: 0, b: 0 }, dropEmpty: true, safeCsv: false, cleanText: true, pdfRotate: 0, pdfDelete: '' }
+  crop: { l: 0, t: 0, r: 0, b: 0 }, dropEmpty: true, safeCsv: false, meta: 'strip', keepGps: false, keepIcc: true, cleanText: true, pdfRotate: 0, pdfDelete: '' }
 const loadOpts = (): Opts => {
   try {
     const s = JSON.parse(store.get('opts') ?? '{}'), o: Opts = { ...DEF, ...s, target: { ...DEF.target, ...s.target }, crop: { ...DEF.crop, ...s.crop } }
@@ -28,6 +29,7 @@ export default function App() {
   const [open, setOpen] = useState<string | null>(null)
   const [avif, setAvif] = useState(true)
   const [adv, setAdv] = useState(false)
+  const [tab, setTab] = useState<'conv' | 'meta'>('conv')
   const [over, setOver] = useState(false)
   const [theme, setTheme] = useState(() => store.get('theme') ?? 'auto')
   const [lang, setLg] = useState<Lang>(() => { const l = store.get('lang') as Lang; return LANGS.includes(l) ? l : 'uk' })
@@ -39,7 +41,7 @@ export default function App() {
   useEffect(() => { document.documentElement.lang = lang; store.set('lang', lang) }, [lang])
   useEffect(() => { store.set('opts', JSON.stringify(o)) }, [o])
   useEffect(() => {
-    const h = (e: ClipboardEvent) => { if (e.clipboardData?.files.length) add(e.clipboardData.files) }
+    const h = (e: ClipboardEvent) => { if (tab === 'conv' && e.clipboardData?.files.length) add(e.clipboardData.files) }
     window.addEventListener('paste', h); return () => window.removeEventListener('paste', h)
   })
   const patch = (id: string, p: Partial<Job>) => setJobs(js => js.map(j => (j.id === id ? { ...j, ...p } : j)))
@@ -76,12 +78,14 @@ export default function App() {
 
   return (<>
     <header className="top">
-      <h1>regune<span>.org</span></h1><p>{t('sub')}</p>
+      <h1 className="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 21V11h7a3 3 0 010 6h-7m6 0l4 4" stroke="var(--accink)" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>regune<span>.org</span></h1><p>{t('sub')}</p>
       <label className="theme">{t('lang')} <select value={lang} onChange={e => setLg(e.target.value as Lang)}>{LANGS.map(l => <option key={l} value={l}>{LABEL[l]}</option>)}</select></label>
       <label className="theme">{t('theme')} <select value={theme} onChange={e => setTheme(e.target.value)}>
         {['auto', 'light', 'dark'].map(x => <option key={x} value={x}>{t(x)}</option>)}</select></label>
     </header>
+    <nav className="tabs" role="tablist">{(['conv', 'meta'] as const).map(k => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{t('tab_' + k)}</button>)}</nav>
     <main>
+      {tab === 'meta' ? <MetaTab /> : <>
       <div className={'drop' + (over ? ' over' : '')} role="button" tabIndex={0} aria-label={t('drop1')} onKeyDown={onKey}
         onClick={() => input.current?.click()} onDragOver={e => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
         onDrop={e => { e.preventDefault(); setOver(false); add(e.dataTransfer.files) }}>
@@ -111,6 +115,13 @@ export default function App() {
               <label>{t('pdel')}<input value={o.pdfDelete} onChange={e => setO({ ...o, pdfDelete: e.target.value })} /></label></>}
           </>}
         </fieldset>)}
+        {adv && (kinds.has('image') || kinds.has('pdf')) && <fieldset><legend>{t('mh')}</legend>
+          <select aria-label={t('mh')} value={o.meta} onChange={e => setO({ ...o, meta: e.target.value as Opts['meta'] })}>
+            <option value="strip">{t('m_strip')}</option><option value="keep">{t('m_keep')}</option></select>
+          {o.meta === 'keep' && <>
+            <label className="chk"><input type="checkbox" checked={o.keepGps} onChange={e => setO({ ...o, keepGps: e.target.checked })} />{t('m_gps')}</label>
+            <label className="chk"><input type="checkbox" checked={o.keepIcc} onChange={e => setO({ ...o, keepIcc: e.target.checked })} />{t('m_icc')}</label></>}
+          <p className="note">{t('m_hint')}</p></fieldset>}
         <div className="optbar">
           <button aria-expanded={adv} onClick={() => setAdv(!adv)}>{adv ? t('less') : t('more')}</button>
           {adv && <button onClick={() => setO(DEF)}>{t('reset')}</button>}
@@ -137,6 +148,7 @@ export default function App() {
         {open === j.id && j.res && <Compare file={j.file} kind={j.kind} res={j.res} />}
       </li>)}</ul>
 
+      </>}
       <section className="about"><h2>{t('ab_h')}</h2>
         <ul><li>{t('ab1')}</li>
           <li>{t('ab2', { n: LIMITS.maxFiles, s: fmtBytes(LIMITS.maxFileBytes), t: fmtBytes(LIMITS.maxTotalBytes), p: LIMITS.maxPixels / 1e6 })}</li>

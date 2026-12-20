@@ -1,5 +1,6 @@
 import { LIMITS } from '../limits'
 import { t } from '../i18n'
+import { injectMeta } from './meta'
 import { Opts, Result, Signal, baseName, checkAbort } from './types'
 
 const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', pdf: 'image/jpeg' }
@@ -43,6 +44,7 @@ export async function convertImage(file: File, o: Opts, s: Signal): Promise<Resu
       p.drawImage(pic, { x: 0, y: 0, width: p.getWidth(), height: p.getHeight() })
       blob = new Blob([(await d.save()) as BlobPart], { type: 'application/pdf' })
     }
+    if (target === 'jpg' && o.meta === 'keep') blob = await injectMeta(file, blob, o)
     return { blob, name: `${baseName(file.name)}.${target}`, beforeMeta: `${im.w}×${im.h}`, afterMeta: `${cv.width}×${cv.height}` }
   } finally { im.close() }
 }

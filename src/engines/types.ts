@@ -6,6 +6,9 @@ export interface Opts {
   rotate: 0 | 90 | 180 | 270
   crop: { l: number; t: number; r: number; b: number } // отступы в %
   dropEmpty: boolean
+  meta: 'strip' | 'keep'     // метаданные при конвертации
+  keepGps: boolean
+  keepIcc: boolean
   safeCsv: boolean           // экранировать =,+,-,@ в CSV
   cleanText: boolean         // text: нормализовать переносы/BOM/пробелы
   pdfRotate: 0 | 90 | 180 | 270

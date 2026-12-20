@@ -11,9 +11,10 @@ const parseRange = (spec: string, max: number) => {
   return set
 }
 export async function editPdf(file: File, o: Opts, s: Signal): Promise<Result> {
-  const { PDFDocument, degrees } = await import('pdf-lib')
-  const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: false })
+  const { PDFDocument, PDFName, degrees } = await import('pdf-lib')
+  const doc = await PDFDocument.load(await file.arrayBuffer(), { updateMetadata: false })
   const n = doc.getPageCount()
+  if (o.meta === 'strip') (await import('./meta')).wipePdf(doc, PDFName)
   checkAbort(s)
   const del = [...parseRange(o.pdfDelete, n)].sort((a, b) => b - a)
   if (del.length >= n) throw new Error(t('delall'))
