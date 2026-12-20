@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { fmtBytes } from '../limits'
-import { Opts, Result, baseName, ext } from './types'
+import { Opts, Result, baseName, ext, isJpeg } from './types'
 
 export type Row = { k: string; v: string; warn?: boolean }
 const SENS = /^(GPS|.*Serial|Artist|.*Owner|Software|Make|Model|DateTimeOriginal|CreateDate|Author|Creator|Producer|HostComputer)/i
@@ -48,7 +48,7 @@ function patchExif(s: Uint8Array, rmGps: boolean): boolean {
 }
 /** Переносит EXIF (и ICC) из исходного JPEG в перекодированный. */
 export async function injectMeta(src: File, out: Blob, o: Opts): Promise<Blob> {
-  if (!/^jpe?g$/.test(ext(src.name))) return out
+  if (!isJpeg(src)) return out
   const segs: Uint8Array[] = []
   for (const s of jpegSegs(new Uint8Array(await src.arrayBuffer()))) {
     if (s.m === 0xe1 && isExif(s.d)) { const c = s.d.slice(); if (patchExif(c, !o.keepGps)) segs.push(c) }
@@ -96,7 +96,7 @@ export function wipePdf(doc: any, PDFName: any) {
 /** Очистка без перекодирования: пиксели и страницы не трогаются. */
 export async function stripFile(file: File, icc: boolean): Promise<Result> {
   const e = ext(file.name), b = new Uint8Array(await file.arrayBuffer()); let blob: Blob
-  if (/^jpe?g$/.test(e)) blob = new Blob(stripJpeg(b, icc) as BlobPart[], { type: 'image/jpeg' })
+  if (isJpeg(file)) blob = new Blob(stripJpeg(b, icc) as BlobPart[], { type: 'image/jpeg' })
   else if (e === 'png') blob = new Blob(stripPng(b, icc) as BlobPart[], { type: 'image/png' })
   else if (e === 'webp') blob = new Blob(stripWebp(b, icc) as BlobPart[], { type: 'image/webp' })
   else if (e === 'pdf') {

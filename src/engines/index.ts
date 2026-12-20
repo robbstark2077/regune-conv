@@ -5,7 +5,7 @@ export const TARGETS: Record<Kind, string[]> = {
 }
 export const kindOf = (f: File): Kind | null => {
   const e = ext(f.name)
-  if (/^(png|jpe?g|webp|avif|gif|bmp|svg)$/.test(e)) return 'image'
+  if (/^(png|jpe?g|jpe|jfif|webp|avif|gif|bmp|svg|heic|heif|heics|heifs|hif)$/.test(e) || /^image\/hei[cf]/i.test(f.type)) return 'image'
   if (/^(csv|tsv|json|jsonl|ndjson)$/.test(e)) return 'data'
   if (/^(md|markdown|html?|txt)$/.test(e)) return 'text'
   if (e === 'pdf') return 'pdf'

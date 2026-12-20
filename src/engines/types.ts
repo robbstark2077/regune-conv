@@ -24,3 +24,5 @@ export type Signal = AbortSignal
 export const checkAbort = (s: Signal) => { if (s.aborted) throw new DOMException('Aborted', 'AbortError') }
 export const baseName = (n: string) => n.replace(/\.[^.]+$/, '')
 export const ext = (n: string) => (n.split('.').pop() ?? '').toLowerCase()
+
+export const isJpeg = (f: { name: string; type?: string }) => /^(jpe?g|jpe|jfif)$/.test(ext(f.name)) || f.type === 'image/jpeg'

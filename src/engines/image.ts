@@ -1,6 +1,7 @@
 import { LIMITS } from '../limits'
 import { t } from '../i18n'
 import { injectMeta } from './meta'
+import { isHeic, decodeHeic } from './heic'
 import { Opts, Result, Signal, baseName, checkAbort } from './types'
 
 const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', pdf: 'image/jpeg' }
@@ -11,7 +12,7 @@ async function load(file: File) {
     try { await img.decode() } catch (e) { URL.revokeObjectURL(u); throw e }
     return { src: img as CanvasImageSource, w: img.naturalWidth || 1024, h: img.naturalHeight || 1024, close: () => URL.revokeObjectURL(u) }
   }
-  const b = await createImageBitmap(file)
+  const b = isHeic(file) ? await decodeHeic(file) : await createImageBitmap(file)
   return { src: b as CanvasImageSource, w: b.width, h: b.height, close: () => b.close() }
 }
 export async function convertImage(file: File, o: Opts, s: Signal): Promise<Result> {
